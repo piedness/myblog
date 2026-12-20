@@ -1,0 +1,50 @@
+navbar_entries:
+  - title: about
+    url: about
+
+  #- title: blog
+  #  url: blog
+
+  #- title: website
+  #  url: 
+
+project_entries:
+  - title: Pure Icon Extend
+    url: https://github.com/piedness/pure-icon-extend
+    desc: pure图标包扩展
+
+  - title: Mini Read 6
+    url: https://github.com/piedness/Mini-Read-6
+    desc: iOS/iPadOS 电子书阅读app 
+
+  - title: Minimize
+    url: https://github.com/pieches/Minimize
+    desc: macOS 右上角关闭窗口
+
+    
+
+
+
+
+#old_project_entries:
+#  - title: Soopr
+#    url: https://www.soopr.co
+#    desc: Delight your readers - add beautiful share and like buttons easily to your websites 
+#    highlight: NEW
+
+
+
+
+footer_entries:
+  #- title: 
+  #  url: 
+
+  #- title: github
+  #  url: https://github.com/abhinavs
+
+  #- title: feed
+  #  url: feed.xml
+
+
+
+
