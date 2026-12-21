@@ -1,9 +1,12 @@
 ---
 layout: default
 ---
-<a href="{{ "/" | relative_url }}">{{ site.theme_config.back_home_text }}</a>
 
-<header>
+<a class="back-link" href="{{ "/" | relative_url }}">
+  <span aria-hidden="true">←</span> {{ site.theme_config.back_home_text | default: "Home" }}
+</a>
+
+<header class="site-header">
   <h1>{{ site.title }}</h1>
 </header>
 

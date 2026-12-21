@@ -1,57 +1,161 @@
+/* ---------- Horizontal list (navigation & footer) ---------- */
 ul.horizontal-list {
   display: flex;
-  //justify-content: space-between;
-  margin-top: 0em;
-  margin-left: -40px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 1.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   li {
-    display:inline;
-    margin-right: 1em;
+    margin: 0;
+    line-height: 1.6;
   }
 
   li a {
+    display: inline-block;
+    padding: 0.15em 0;
+    color: var(--links);
+    font-weight: 400;
     text-decoration: none;
-    font-weight: normal
   }
 
+  li a:hover {
+    color: var(--links-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  li a[aria-current="page"] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ---------- Project cards ---------- */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .card {
-  padding: 1em;
-  border: 1px var(--text) solid;
-  width: 11em;
-  height: auto;
+  display: flex;
+  margin: 0;
+  padding: 1rem 1.1rem;
   text-align: center;
-  font-size: 1em;
-  align-items: center;
   background-color: var(--bg-secondary);
-  margin-bottom: 0.8em;
-  border-radius: 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
 
   .header {
     color: var(--links);
-  }
-
-  .body {
-    font-size: 0.8em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
   hr {
-    margin: 0.5em 0;
+    width: 100%;
+    margin: 0.65em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
   }
 
+  .body {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:hover .header {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible { outline: none; }
+
+  /* Keyboard focus only: avoid leaving a ring after mouse clicks */
+  &:has(a:focus-visible) {
+    border-color: var(--links);
+    outline: 2px solid var(--links);
+    outline-offset: 2px;
+  }
 }
 
-/* Responsive cards - one column layout on small screens */
+/* ---------- Post list ---------- */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  column-gap: 0.5em;
+  margin: 0;
+  padding: 0.3em 0;
+  line-height: 1.8;
+
+  .home-date {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .post-sep {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  a {
+    min-width: 0;
+    color: var(--links);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--links-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Responsive ---------- */
 @media screen and (max-width: 600px) {
-  ul.horizontal-list li.card {
-    width: 100%;
-    display: block;
-    margin-bottom: 1em;
-    margin-left: 1em;
-    a, .header {
-      font-size: 1em;
-    }
+  .card-list { grid-template-columns: 1fr; }
+
+  .card { padding: 0.9rem 1rem; }
+
+  .post-list-item {
+    column-gap: 0.4em;
+
+    .home-date { font-size: 0.78rem; }
   }
 }

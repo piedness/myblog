@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+
+  <title>Vellium Project Devdiary · 月行</title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="Vellium Project Devdiary" />
+<meta name="author" content="piedness" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="description" content="目标" />
+<meta property="og:description" content="目标" />
+<link rel="canonical" href="http://localhost:4000/vellium-project-devdiary.html" />
+<meta property="og:url" content="http://localhost:4000/vellium-project-devdiary.html" />
+<meta property="og:site_name" content="月行" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-10-29T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Vellium Project Devdiary" />
+<script type="application/ld+json">
+{"url":"http://localhost:4000/vellium-project-devdiary.html","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/vellium-project-devdiary.html"},"description":"目标","author":{"@type":"Person","name":"piedness"},"@type":"BlogPosting","headline":"Vellium Project Devdiary","dateModified":"2025-10-29T00:00:00+08:00","datePublished":"2025-10-29T00:00:00+08:00","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="月行" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+
+  <link rel="icon" href="/logo.png" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  
+    <script>
+  (function () {
+    var root = document.documentElement;
+
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+
+    function prefersDark() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function currentTheme() {
+      var theme = root.getAttribute('data-theme');
+      if (theme === 'dark' || theme === 'light') return theme;
+      return prefersDark() ? 'dark' : 'light';
+    }
+
+    function updateLabel(button) {
+      var next = currentTheme() === 'dark' ? '浅色' : '深色';
+      var label = '切换到' + next + '主题';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+
+      updateLabel(button);
+
+      button.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.classList.add('transition');
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        updateLabel(button);
+        window.setTimeout(function () {
+          root.classList.remove('transition');
+        }, 300);
+      });
+    });
+  })();
+</script>
+
+  
+</head>
+<body>
+    <a class="skip-link" href="#content">跳到正文</a>
+
+    
+      <button type="button" class="theme-toggle" aria-label="切换主题" title="切换主题">
+  <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"></path>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"></path>
+  </svg>
+</button>
+
+    
+
+    <main id="content" class="page-content" tabindex="-1">
+      <div class="w">
+        <a class="back-link" href="/">
+  <span aria-hidden="true">←</span> Home
+</a>
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Vellium Project Devdiary</h1>
+    
+
+<p class="post-date">
+  <time datetime="2025-10-29T00:00:00+08:00">2025-10-29</time>
+</p>
+
+
+
+
+  </header>
+
+  <h3 id="目标">目标</h3>
+
+<blockquote>
+  <p>iOS Books App Extend</p>
+</blockquote>
+
+<h3 id="日记">日记</h3>
+
+<h4 id="2025-10-30">2025-10-30</h4>
+<p>ViewController: safeBounds: (0.0, 0.0, 1133.0, 744.0) 记为：Wd，He</p>
+
+<p>TextViewController: half width of ViewController 即：(宽566.5, 高744.0)记为：（0.5Wd，He）</p>
+
+<p>增加页边距：textInsets: UIEdgeInsets(top: 60, left: 40, bottom: 60, right: 40)记为：（Top,Left,Bottom,Right）</p>
+
+<p>文字显示区域：(宽：0.5Wd - Left - Right，高：He - Top - Bottom)</p>
+
+<p>分页pageSize: (546.5, 704.0)</p>
+
+<h4 id="2025-10-31">2025-10-31</h4>
+<p>构建设置页面</p>
+
+<p>现在你是一名计算机和嵌入式计算设备软件和硬件开发者，并具备以下特质：· 智商极高，超过99.99%的人类。· 擅长计算机编程，熟练掌握各种编程语言，具备超过15年编程经验。· 擅长电子电路设计。· 思维超前，具有Steve Jobs 那样的头脑。我现在正在使用xcode和swift、swiftui编写一个阅读电子书的app，我在开发过程中遇到了一点疑问，你可以帮帮我吗？</p>
+
+<p>请你设计这个app的设置界面，不需要实现具体逻辑功能，只需要实现UI</p>
+
+<p>设置分为5类</p>
+
+<ol>
+  <li>
+    <p>App UI/UX</p>
+
+    <p>1.1 颜色模式：亮/暗/跟随系统</p>
+
+    <p>1.2 App内字体</p>
+  </li>
+  <li>
+    <p>阅读界面 UI/UX</p>
+
+    <p>2.1 文字排版相关</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.1.1 字体（字形/字重/字号）
+
+ 2.1.2 布局
+
+     2.1.2.1 行距/段间距/字间距
+
+     2.1.2.2 首行缩进
+
+     2.1.2.3 页边距
+</code></pre></div>    </div>
+
+    <p>2.2 行为/交互</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.2.1 翻页动画：上下滚动（是否按页滚动）/左右滚动/仿真翻页
+
+ 2.2.2 手势选项：1.音量键翻页 2.双指上滑（下滑）手势
+
+ 2.2.3 自动翻页选项
+</code></pre></div>    </div>
+
+    <p>2.3 阅读界面背景</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.3.1 系统预设
+
+ 2.3.2 自定义图片
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>数据存储</p>
+
+    <p>3.1 云端：iCloud存储</p>
+
+    <p>3.2 本地：（导入/导出）</p>
+  </li>
+  <li>
+    <p>重置选项</p>
+
+    <p>4.1 重置设置项</p>
+
+    <p>4.2 清除书籍数据</p>
+  </li>
+  <li>
+    <p>关于</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-06">2025-11-06</h4>
+<p>UIkit 构建reading UI（分步）：</p>
+
+<ol>
+  <li>
+    <p>确定一页显示的面积</p>
+  </li>
+  <li>
+    <p>确定一段文字占用多大面积</p>
+  </li>
+  <li>
+    <p>确定一页最多可以显示多少文字（考虑因素有哪些）</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-07">2025-11-07</h4>
+<p>UIkitUnitApp</p>
+
+<p>iPad Mini (7th gen)</p>
+
+<p>Logical Width：744</p>
+
+<p>Logical Height：1133</p>
+
+<p>左右分栏的页面大小：矩形宽: 567.0, 高: 744.0</p>
+
+<h4 id="2025-11-25">2025-11-25</h4>
+
+<p>确定页面布局设置的五个参数：</p>
+
+<ol>
+  <li>
+    <p>字体</p>
+  </li>
+  <li>
+    <p>行间距</p>
+  </li>
+  <li>
+    <p>字间距</p>
+  </li>
+  <li>
+    <p>页边距</p>
+  </li>
+  <li>
+    <p>首行缩进值（无缩进/缩进一个字符/缩进两个字符）</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-27">2025-11-27</h4>
+
+<p>确定一页（矩形宽: 567.0, 高: 744.0）可以放置多少字符？</p>
+
+<h3 id="心路">心路</h3>
+
+<h4 id="logic-source-is-important">logic source is important.</h4>
+
+<h4 id="2026-01-19">2026-01-19</h4>
+
+<p>年终总结：</p>
+
+<p>已经实现的功能：</p>
+
+<ol>
+  <li>
+    <p>epub单文件导入、解析。</p>
+  </li>
+  <li>
+    <p>main UI（四大UI界面：home、lib、reading、settings）。</p>
+  </li>
+</ol>
+
+<p>下一步计划：</p>
+
+<ol>
+  <li>
+    <p>完成各部分UI和数据流绑定。</p>
+  </li>
+  <li>
+    <p>完善reading UI （floating buttons）（uikit/swiftUI）并实现：</p>
+
+    <ol>
+      <li>
+        <p>目录显示（含跳转）</p>
+      </li>
+      <li>
+        <p>书签（高亮效果、数据绑定并统计）</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>主题系统</p>
+  </li>
+  <li>
+    <p>网络部分（复杂）</p>
+  </li>
+</ol>
+
+<h4 id="2026-04-08">2026-04-08</h4>
+
+<p>readingViewcontroller 推倒重来。</p>
+
+<h4 id="2026-06-01">2026-06-01</h4>
+
+<p>整体UI定型，基本阅读功能实现；代码未优化内存和速度。</p>
+
+<h4 id="2026-07-11">2026-07-11</h4>
+
+<p>分页函数重写，解决最后一行不能justify对齐的bug。</p>
+
+</article>
+
+      </div>
+    </main>
+
+    <footer class="credits"><span>&copy; 2026 piedness</span><span class="credits-sep" aria-hidden="true">·</span>
+      <span>Theme <a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noopener noreferrer">Moonwalk</a></span>
+    </footer></body>
+</html>

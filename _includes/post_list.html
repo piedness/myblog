@@ -1,10 +1,10 @@
 {% if site.posts.size > 0 %}
-  <ul>
+  {% assign date_format = site.theme_config.date_format | default: "%Y-%m-%d" %}
+  <ul class="post-list">
     {% for post in site.posts %}
       <li class="post-list-item">
-        <span class="home-date">
-          {{ post.date | date: site.theme_config.date_format }}»
-        </span>
+        <time class="home-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+        <span class="post-sep" aria-hidden="true">»</span>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </li>
     {% endfor %}

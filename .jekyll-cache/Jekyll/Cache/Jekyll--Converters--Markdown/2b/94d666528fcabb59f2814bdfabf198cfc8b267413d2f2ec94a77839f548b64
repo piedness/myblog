@@ -1,0 +1,196 @@
+I"O<h3 id="目标">目标</h3>
+
+<blockquote>
+  <p>iOS Books App Extend</p>
+</blockquote>
+
+<h3 id="日记">日记</h3>
+
+<h4 id="2025-10-30">2025-10-30</h4>
+<p>ViewController: safeBounds: (0.0, 0.0, 1133.0, 744.0) 记为：Wd，He</p>
+
+<p>TextViewController: half width of ViewController 即：(宽566.5, 高744.0)记为：（0.5Wd，He）</p>
+
+<p>增加页边距：textInsets: UIEdgeInsets(top: 60, left: 40, bottom: 60, right: 40)记为：（Top,Left,Bottom,Right）</p>
+
+<p>文字显示区域：(宽：0.5Wd - Left - Right，高：He - Top - Bottom)</p>
+
+<p>分页pageSize: (546.5, 704.0)</p>
+
+<h4 id="2025-10-31">2025-10-31</h4>
+<p>构建设置页面</p>
+
+<p>现在你是一名计算机和嵌入式计算设备软件和硬件开发者，并具备以下特质：· 智商极高，超过99.99%的人类。· 擅长计算机编程，熟练掌握各种编程语言，具备超过15年编程经验。· 擅长电子电路设计。· 思维超前，具有Steve Jobs 那样的头脑。我现在正在使用xcode和swift、swiftui编写一个阅读电子书的app，我在开发过程中遇到了一点疑问，你可以帮帮我吗？</p>
+
+<p>请你设计这个app的设置界面，不需要实现具体逻辑功能，只需要实现UI</p>
+
+<p>设置分为5类</p>
+
+<ol>
+  <li>
+    <p>App UI/UX</p>
+
+    <p>1.1 颜色模式：亮/暗/跟随系统</p>
+
+    <p>1.2 App内字体</p>
+  </li>
+  <li>
+    <p>阅读界面 UI/UX</p>
+
+    <p>2.1 文字排版相关</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.1.1 字体（字形/字重/字号）
+
+ 2.1.2 布局
+
+     2.1.2.1 行距/段间距/字间距
+
+     2.1.2.2 首行缩进
+
+     2.1.2.3 页边距
+</code></pre></div>    </div>
+
+    <p>2.2 行为/交互</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.2.1 翻页动画：上下滚动（是否按页滚动）/左右滚动/仿真翻页
+
+ 2.2.2 手势选项：1.音量键翻页 2.双指上滑（下滑）手势
+
+ 2.2.3 自动翻页选项
+</code></pre></div>    </div>
+
+    <p>2.3 阅读界面背景</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 2.3.1 系统预设
+
+ 2.3.2 自定义图片
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>数据存储</p>
+
+    <p>3.1 云端：iCloud存储</p>
+
+    <p>3.2 本地：（导入/导出）</p>
+  </li>
+  <li>
+    <p>重置选项</p>
+
+    <p>4.1 重置设置项</p>
+
+    <p>4.2 清除书籍数据</p>
+  </li>
+  <li>
+    <p>关于</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-06">2025-11-06</h4>
+<p>UIkit 构建reading UI（分步）：</p>
+
+<ol>
+  <li>
+    <p>确定一页显示的面积</p>
+  </li>
+  <li>
+    <p>确定一段文字占用多大面积</p>
+  </li>
+  <li>
+    <p>确定一页最多可以显示多少文字（考虑因素有哪些）</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-07">2025-11-07</h4>
+<p>UIkitUnitApp</p>
+
+<p>iPad Mini (7th gen)</p>
+
+<p>Logical Width：744</p>
+
+<p>Logical Height：1133</p>
+
+<p>左右分栏的页面大小：矩形宽: 567.0, 高: 744.0</p>
+
+<h4 id="2025-11-25">2025-11-25</h4>
+
+<p>确定页面布局设置的五个参数：</p>
+
+<ol>
+  <li>
+    <p>字体</p>
+  </li>
+  <li>
+    <p>行间距</p>
+  </li>
+  <li>
+    <p>字间距</p>
+  </li>
+  <li>
+    <p>页边距</p>
+  </li>
+  <li>
+    <p>首行缩进值（无缩进/缩进一个字符/缩进两个字符）</p>
+  </li>
+</ol>
+
+<h4 id="2025-11-27">2025-11-27</h4>
+
+<p>确定一页（矩形宽: 567.0, 高: 744.0）可以放置多少字符？</p>
+
+<h3 id="心路">心路</h3>
+
+<h4 id="logic-source-is-important">logic source is important.</h4>
+
+<h4 id="2026-01-19">2026-01-19</h4>
+
+<p>年终总结：</p>
+
+<p>已经实现的功能：</p>
+
+<ol>
+  <li>
+    <p>epub单文件导入、解析。</p>
+  </li>
+  <li>
+    <p>main UI（四大UI界面：home、lib、reading、settings）。</p>
+  </li>
+</ol>
+
+<p>下一步计划：</p>
+
+<ol>
+  <li>
+    <p>完成各部分UI和数据流绑定。</p>
+  </li>
+  <li>
+    <p>完善reading UI （floating buttons）（uikit/swiftUI）并实现：</p>
+
+    <ol>
+      <li>
+        <p>目录显示（含跳转）</p>
+      </li>
+      <li>
+        <p>书签（高亮效果、数据绑定并统计）</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>主题系统</p>
+  </li>
+  <li>
+    <p>网络部分（复杂）</p>
+  </li>
+</ol>
+
+<h4 id="2026-04-08">2026-04-08</h4>
+
+<p>readingViewcontroller 推倒重来。</p>
+
+<h4 id="2026-06-01">2026-06-01</h4>
+
+<p>整体UI定型，基本阅读功能实现；代码未优化内存和速度。</p>
+
+<h4 id="2026-07-11">2026-07-11</h4>
+
+<p>分页函数重写，解决最后一行不能justify对齐的bug。</p>
+:ET

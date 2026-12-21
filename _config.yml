@@ -1,12 +1,13 @@
 title: 月行
 author: piedness
+lang: zh-CN # page language for <html lang>
 url: https://piednes.netlify.app # root address of the site
 description: > # description of the site (multiple lines allowed)
   doing things that matter.
 
 permalink: /:slug.html
 
-favicon: "./logo.png" # relative path to site's favicon
+favicon: "/logo.png" # relative path to site's favicon
 
 theme_config:
   appearance: "dark" # can be "light", "dark" or "auto"

@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: "en" }}" class="html" data-theme="{{ site.theme_config.appearance | default: "auto" }}">
-        {%- include head.html -%}
+<html lang="{{ page.lang | default: site.lang | default: 'zh-CN' }}" data-theme="{{ site.theme_config.appearance | default: 'auto' }}">
+  {%- include head.html -%}
   <body>
-    <main class="page-content" aria-label="Content">
+    <a class="skip-link" href="#content">跳到正文</a>
+
+    {% if site.theme_config.appearance_toggle %}
+      {% include toggle_theme_button.html %}
+    {% endif %}
+
+    <main id="content" class="page-content" tabindex="-1">
       <div class="w">
         {{ content }}
-        {% if site.theme_config.appearance_toggle %}
-          {% include toggle_theme_button.html %}
-        {% endif %}
-        <div class="credits">
-          {%- if site.theme_config.show_copyright == true -%}
-          &copy;&nbsp;{{ "now" | date: "%Y" }}&nbsp;{{site.author}}
-          &nbsp;
-          •
-          &nbsp;
-          {%- endif -%}
-          {%- if site.soopr -%}
-          Powered by <a href="https://www.soopr.co" target="_blank" rel="noreferrer">Soopr</a>
-          &nbsp;
-          •
-          &nbsp;
-          {%- endif -%}
-          Theme&nbsp; <a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
-        </div>
       </div>
     </main>
 
+    <footer class="credits">
+      {%- if site.theme_config.show_copyright == true -%}
+        <span>&copy; {{ "now" | date: "%Y" }} {{ site.author }}</span>
+      {%- endif -%}
+      {%- if site.soopr -%}
+        <span class="credits-sep" aria-hidden="true">·</span>
+        <span>Powered by <a href="https://www.soopr.co" target="_blank" rel="noopener noreferrer">Soopr</a></span>
+      {%- endif -%}
+      <span class="credits-sep" aria-hidden="true">·</span>
+      <span>Theme <a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noopener noreferrer">Moonwalk</a></span>
+    </footer>
+
     {%- if site.soopr -%}
       {%- if site.soopr.publish_token and jekyll.environment == "production" -%}
-        <script async defer data-soopr-token="{{site.soopr.publish_token}}" src="https://sdk.soopr.co/soopr.js"></script>
+        <script async defer data-soopr-token="{{ site.soopr.publish_token }}" src="https://sdk.soopr.co/soopr.js"></script>
       {%- else -%}
         <script async defer src="https://sdk.soopr.co/soopr.js"></script>
       {%- endif -%}

@@ -2,7 +2,15 @@
 layout: default
 ---
 
-<a href="{{ "/" | relative_url }}">{{ site.theme_config.back_home_text }}</a>
-<h1 class="post-title">{{ page.title }}</h1>
-{% include date_and_social_share.html %}
-{{ content }}
+<a class="back-link" href="{{ "/" | relative_url }}">
+  <span aria-hidden="true">←</span> {{ site.theme_config.back_home_text | default: "Home" }}
+</a>
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% include date_and_social_share.html %}
+  </header>
+
+  {{ content }}
+</article>

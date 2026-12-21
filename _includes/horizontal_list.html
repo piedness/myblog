@@ -1,10 +1,14 @@
 <ul class="horizontal-list">
   {% for item in include.collection %}
+    {% assign item_url = item.url | default: "" %}
+    {% assign is_external = false %}
+    {% if item_url contains "://" or item_url contains "mailto:" %}
+      {% assign is_external = true %}
+    {% endif %}
     <li>
-      <a href="{{ item.url }}">
+      <a href="{% if is_external %}{{ item_url }}{% else %}{{ item_url | relative_url }}{% endif %}"{% if item_url != "" and is_external == false and page.url contains item_url %} aria-current="page"{% endif %}>
         {{ item.title }}
       </a>
-      &nbsp;&nbsp;
     </li>
   {% endfor %}
 </ul>

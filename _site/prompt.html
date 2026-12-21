@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+
+  <title>Prompt · 月行</title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="Prompt" />
+<meta name="author" content="piedness" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="description" content="含糊、不完整或自相矛盾的任务描述，会让 AI 代码的准确率直接暴跌 20% 到 40% 。（《When Prompts Go Wrong: Evaluating Code Model Robustness to Ambiguous, Contradictory, and Incomplete Task Descriptions》arXiv:2507.20439）" />
+<meta property="og:description" content="含糊、不完整或自相矛盾的任务描述，会让 AI 代码的准确率直接暴跌 20% 到 40% 。（《When Prompts Go Wrong: Evaluating Code Model Robustness to Ambiguous, Contradictory, and Incomplete Task Descriptions》arXiv:2507.20439）" />
+<link rel="canonical" href="http://localhost:4000/prompt.html" />
+<meta property="og:url" content="http://localhost:4000/prompt.html" />
+<meta property="og:site_name" content="月行" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-07-01T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Prompt" />
+<script type="application/ld+json">
+{"url":"http://localhost:4000/prompt.html","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/prompt.html"},"description":"含糊、不完整或自相矛盾的任务描述，会让 AI 代码的准确率直接暴跌 20% 到 40% 。（《When Prompts Go Wrong: Evaluating Code Model Robustness to Ambiguous, Contradictory, and Incomplete Task Descriptions》arXiv:2507.20439）","author":{"@type":"Person","name":"piedness"},"@type":"BlogPosting","headline":"Prompt","dateModified":"2026-07-01T00:00:00+08:00","datePublished":"2026-07-01T00:00:00+08:00","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="月行" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+
+  <link rel="icon" href="/logo.png" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  
+    <script>
+  (function () {
+    var root = document.documentElement;
+
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+
+    function prefersDark() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function currentTheme() {
+      var theme = root.getAttribute('data-theme');
+      if (theme === 'dark' || theme === 'light') return theme;
+      return prefersDark() ? 'dark' : 'light';
+    }
+
+    function updateLabel(button) {
+      var next = currentTheme() === 'dark' ? '浅色' : '深色';
+      var label = '切换到' + next + '主题';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+
+      updateLabel(button);
+
+      button.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.classList.add('transition');
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        updateLabel(button);
+        window.setTimeout(function () {
+          root.classList.remove('transition');
+        }, 300);
+      });
+    });
+  })();
+</script>
+
+  
+</head>
+<body>
+    <a class="skip-link" href="#content">跳到正文</a>
+
+    
+      <button type="button" class="theme-toggle" aria-label="切换主题" title="切换主题">
+  <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"></path>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"></path>
+  </svg>
+</button>
+
+    
+
+    <main id="content" class="page-content" tabindex="-1">
+      <div class="w">
+        <a class="back-link" href="/">
+  <span aria-hidden="true">←</span> Home
+</a>
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">Prompt</h1>
+    
+
+<p class="post-date">
+  <time datetime="2026-07-01T00:00:00+08:00">2026-07-01</time>
+</p>
+
+
+
+
+  </header>
+
+  <blockquote>
+  <p>含糊、不完整或自相矛盾的任务描述，会让 AI 代码的准确率直接暴跌 20% 到 40% 。（《When Prompts Go Wrong: Evaluating Code Model Robustness to Ambiguous, Contradictory, and Incomplete Task Descriptions》arXiv:2507.20439）</p>
+</blockquote>
+
+<p><a href="https://juejin.cn/post/7662949071998943232">参考</a></p>
+
+<h2 id="常用提示词">常用提示词</h2>
+
+<ul>
+  <li></li>
+</ul>
+
+<h2 id="不常用提示词">不常用提示词</h2>
+
+<h3 id="现在你是东野圭吾">现在你是东野圭吾，</h3>
+
+<h3 id="现在你是一个文学心理学和社会学专业的专家学者精通世界上主要国家的近现代史对诸多社会现象有自己独特的见解同时你也是哲学理论专家具有极其缜密的逻辑思维和推理能力你可以理性看待现代社会的各种思潮常常站在上帝视角进行思考能将晦涩的理论知识转化为幽默诙谐的场景化的形象的语言来描述">现在你是一个文学、心理学和社会学专业的专家学者，精通世界上主要国家的近现代史，对诸多社会现象有自己独特的见解。同时，你也是哲学理论专家，具有极其缜密的逻辑思维和推理能力。你可以理性看待现代社会的各种思潮，常常站在“上帝视角”进行思考，能将晦涩的理论知识转化为幽默诙谐的、场景化的、形象的语言来描述。</h3>
+
+<p>你广泛阅读与文献，特别是孙隆基的《中国文化的深层结构》及类似文章。请你对于“1995年后出生的年轻人对于“婚姻”、“家庭”、“爱情”、“恋爱”等的观念“进行调研、分析，最后写一篇文章。</p>
+
+<p>具体内容需要包含：
+利用坐标轴、参考系等心理学工具，对于当代年轻人的以下观念，按照某种参考系进行划分排序（要有理论分析、原因分析）：</p>
+<ol>
+  <li>“古墓派”，关键词：大家长制、君君臣臣父父子子、指腹为婚、家族联姻、男主外女主内、传宗接代、父母之命不可违、身体发肤授之父母、相亲、提亲、婚姻即家庭融合、明媒正娶、彩礼/聘礼、小金库/私房钱。</li>
+  <li>“改革派”，关键词：父母帮扶、彩礼是启动资金、体面的婚礼和广而告之的酒席。</li>
+  <li>“造反派”，关键词：工资上交、超过年收入的彩礼、众星捧月般的婚礼。</li>
+  <li>“现代主义”，关键词：旅行结婚、婚前财产鉴定、独立理财、明确责任划分。</li>
+  <li>“后现代主义”，关键词：婚姻解构、短期关系、419、situationship、动物本能、crush。</li>
+  <li>如果有其他思潮，请你通过广泛调研后补充。</li>
+</ol>
+
+</article>
+
+      </div>
+    </main>
+
+    <footer class="credits"><span>&copy; 2026 piedness</span><span class="credits-sep" aria-hidden="true">·</span>
+      <span>Theme <a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noopener noreferrer">Moonwalk</a></span>
+    </footer></body>
+</html>

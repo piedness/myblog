@@ -1,10 +1,10 @@
-<p class="post-date text-bold text-upcase">
-  {% if page.date %}
-    <span>{{ page.date | date: "%B %Y"}}</span>
-  {% endif %}
+{% if page.date %}
+{% assign date_format = site.theme_config.date_format | default: "%Y-%m-%d" %}
+<p class="post-date">
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format }}</time>
 </p>
+{% endif %}
 
-<div class="soopr-btn"
-   data-twitter="SooprCo"
->
-</div>
+{% if site.soopr %}
+<div class="soopr-btn" data-twitter="{{ site.soopr.twitter | default: 'SooprCo' }}"></div>
+{% endif %}
