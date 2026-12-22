@@ -1,7 +1,7 @@
 title: 月行
 author: piedness
 lang: zh-CN # page language for <html lang>
-url: https://piednes.netlify.app # root address of the site
+url: https://piednes.vercel.app # root address of the site
 description: > # description of the site (multiple lines allowed)
   doing things that matter.
 
