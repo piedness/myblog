@@ -21,7 +21,9 @@ project_entries:
     url: https://github.com/piedness/Minimize
     desc: macOS 右上角点击关闭窗口
 
-    
+  - title: FluidCloudPersistent(fork)
+    url: https://github.com/piedness/FluidCloudPersistent
+    desc: colosOS 流体云持久化
 
 
 
